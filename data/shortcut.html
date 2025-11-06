@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ショートカット詳説 & 独自ショートカット</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>ショートカット詳説</h1>
+        <div class="tag">
+          既定のキー操作と、keybindings.json でのカスタマイズ例。
+        </div>
+        <div class="cta">
+          <a class="btn" href="../index.html">トップへ戻る</a>
+        </div>
+      </section>
+
+      <main class="content">
+        <section class="card" id="built-in">
+          <h2>1. よく使う既定ショートカット</h2>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>操作</th>
+                <th>Win/Linux</th>
+                <th>macOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>下に空行</td>
+                <td><span class="kbd">Ctrl + Enter</span></td>
+                <td><span class="kbd">Cmd + Enter</span></td>
+              </tr>
+              <tr>
+                <td>上に空行</td>
+                <td><span class="kbd">Ctrl + Shift + Enter</span></td>
+                <td><span class="kbd">Cmd + Shift + Enter</span></td>
+              </tr>
+              <tr>
+                <td>行の移動</td>
+                <td><span class="kbd">Alt + ↑/↓</span></td>
+                <td><span class="kbd">Opt + ↑/↓</span></td>
+              </tr>
+              <tr>
+                <td>行のコピー</td>
+                <td><span class="kbd">Alt + Shift + ↑/↓</span></td>
+                <td><span class="kbd">Opt + Shift + ↑/↓</span></td>
+              </tr>
+              <tr>
+                <td>行コピー（選択なし）</td>
+                <td><span class="kbd">Ctrl + C</span></td>
+                <td><span class="kbd">Cmd + C</span></td>
+              </tr>
+              <tr>
+                <td>行切り取り（選択なし）</td>
+                <td><span class="kbd">Ctrl + X</span></td>
+                <td><span class="kbd">Cmd + X</span></td>
+              </tr>
+              <tr>
+                <td>単語の左側を削除</td>
+                <td><span class="kbd">Ctrl + Backspace</span></td>
+                <td><span class="kbd">Opt + Backspace</span></td>
+              </tr>
+              <tr>
+                <td>単語の右側を削除</td>
+                <td><span class="kbd">Ctrl + Delete</span></td>
+                <td><span class="kbd">Opt + Delete</span></td>
+              </tr>
+              <tr>
+                <td>左側を全削除</td>
+                <td><span class="kbd">Ctrl + Backspace*</span></td>
+                <td><span class="kbd">Cmd + Backspace</span></td>
+              </tr>
+              <tr>
+                <td>右側を全削除</td>
+                <td>
+                  <span class="kbd">Ctrl + K</span> /
+                  <span class="kbd">Delete</span>
+                </td>
+                <td><span class="kbd">Cmd + Delete</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mut">* 一部環境で挙動が異なる場合があります。</p>
+        </section>
+
+        <section class="card" id="emmet">
+          <h2>2. Emmet（DOCTYPEなど自動展開）</h2>
+          <ul>
+            <li>
+              HTMLで <strong>!</strong> →
+              <strong>Tab</strong>：HTML5ひな型（<code
+                >&lt;!DOCTYPE html&gt;</code
+              >
+              含む）
+            </li>
+            <li>
+              <code>link:css</code>、<code>script:src</code> →
+              Tab：外部CSS/JSの雛形
+            </li>
+            <li>
+              <code>div.container&gt;main&gt;section#hero+section#about</code> →
+              Tab：入れ子を一気に作成
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="custom">
+          <h2>3. 独自ショートカット（keybindings.json）</h2>
+          <ol>
+            <li>
+              設定 → <strong>キーボードショートカット</strong> → 右上の
+              <strong>{}</strong> をクリック。
+            </li>
+            <li>JSON にキー割り当てを追記（競合する場合はこちらが優先）。</li>
+          </ol>
+          <h3>例（Win/Linux）</h3>
+          <pre><code>[
+  { "key": "ctrl+enter",       "command": "editor.action.insertLineAfter",  "when": "editorTextFocus" },
+  { "key": "ctrl+shift+enter", "command": "editor.action.insertLineBefore", "when": "editorTextFocus" },
+  { "key": "alt+up",           "command": "editor.action.moveLinesUpAction","when": "editorTextFocus" },
+  { "key": "alt+down",         "command": "editor.action.moveLinesDownAction","when": "editorTextFocus" },
+  { "key": "alt+shift+up",     "command": "editor.action.copyLinesUpAction","when": "editorTextFocus" },
+  { "key": "alt+shift+down",   "command": "editor.action.copyLinesDownAction","when": "editorTextFocus" },
+  { "key": "ctrl+k",           "command": "deleteAllRight", "when": "textInputFocus && !editorReadonly" }
+]</code></pre>
+
+          <h3>例（macOS）</h3>
+          <pre><code>[
+  { "key": "cmd+enter",        "command": "editor.action.insertLineAfter",  "when": "editorTextFocus" },
+  { "key": "cmd+shift+enter",  "command": "editor.action.insertLineBefore", "when": "editorTextFocus" },
+  { "key": "opt+up",           "command": "editor.action.moveLinesUpAction","when": "editorTextFocus" },
+  { "key": "opt+down",         "command": "editor.action.moveLinesDownAction","when": "editorTextFocus" },
+  { "key": "opt+shift+up",     "command": "editor.action.copyLinesUpAction","when": "editorTextFocus" },
+  { "key": "opt+shift+down",   "command": "editor.action.copyLinesDownAction","when": "editorTextFocus" },
+  { "key": "cmd+delete",       "command": "deleteAllRight", "when": "textInputFocus && !editorReadonly" },
+  { "key": "cmd+backspace",    "command": "deleteAllLeft",  "when": "textInputFocus && !editorReadonly" }
+]</code></pre>
+        </section>
+      </main>
+
+      <footer>
+        <div>© 2025 VS Code Quickstart</div>
+      </footer>
+    </div>
+    <script src="../script.js"></script>
+  </body>
+</html>

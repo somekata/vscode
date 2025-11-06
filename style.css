@@ -1,0 +1,175 @@
+/* ===== Light Cool & Chic Theme ===== */
+:root{
+  /* ベースカラー（明るいグレー＋淡ブルー） */
+  --bg:#f3f6f9;
+  --bg2:#e9eef3;
+  --card:#ffffff;
+  --card-border:#dce2e8;
+  --txt:#2b2f36;
+  --mut:#6b7684;
+  --acc:#4ea6d9;      /* アクセント: ペールブルー */
+  --acc-2:#ffb86b;    /* 補助: サンドオレンジ */
+  --shadow:0 4px 12px rgba(0,0,0,.08);
+  --shadow-hover:0 8px 24px rgba(0,0,0,.15);
+}
+
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--txt);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+a{color:var(--acc);text-decoration:none;transition:.2s}
+a:hover{color:var(--acc-2)}
+
+/* ========================== Hero =========================== */
+.wrap{max-width:1080px;margin:0 auto;padding:24px}
+.hero{
+  padding:56px 24px 36px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#fafdff 0%,#ecf5fb 100%);
+  box-shadow:var(--shadow);
+  border:1px solid #dbe5ee;
+}
+.hero h1{
+  color:#207fbf; /* まずは通常の文字色（フォールバック） */
+  background: linear-gradient(90deg,#207fbf,#4ea6d9,#a9d4f5);
+  -webkit-text-fill-color: transparent;   /* 文字塗りを透明に（WebKit系） */
+  -webkit-background-clip: text;          /* 背景で文字を切り抜き（WebKit系） */
+  background-clip: text;                   /* 将来の互換に向けて“無害”に添える */
+}
+.tag{color:var(--mut);font-size:15px;margin-bottom:24px}
+
+/* ボタン */
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  padding:12px 18px;
+  border-radius:12px;
+  background:#f7fafc;
+  border:1px solid #cdd7df;
+  color:var(--txt);
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:all .2s ease;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:var(--shadow-hover);
+}
+.btn.primary{
+  background:linear-gradient(180deg,var(--acc),#7cc6ec);
+  color:#fff;
+  border:0;
+}
+.btn.tiny{
+  padding:6px 10px;
+  border-radius:10px;
+  font-size:12px;
+  margin-left:8px;
+}
+
+/* ========================== Grid =========================== */
+.grid{display:grid;gap:16px;margin:28px 0}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.main{grid-template-columns:280px 1fr;align-items:start}
+@media(max-width:960px){.main{grid-template-columns:1fr}}
+
+/* ========================== Card =========================== */
+.card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+.card:hover{
+  box-shadow:var(--shadow-hover);
+  transform:translateY(-2px);
+}
+
+/* ========================== Heading =========================== */
+h2{
+  font-size:22px;
+  margin:18px 0;
+  position:relative;
+  padding-left:12px;
+}
+h2::before{
+  content:"";
+  position:absolute;
+  left:0; top:4px; bottom:4px;
+  width:4px; border-radius:4px;
+  background:linear-gradient(180deg,var(--acc),var(--acc-2));
+  opacity:.8;
+}
+h3{font-size:18px;margin:18px 0 8px}
+.mut{color:var(--mut)}
+
+/* ========================== Keyboard =========================== */
+.kbd{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:8px;
+  border:1px solid #cdd7df;
+  background:#f0f4f8;
+  color:#333;
+  font-size:13px;
+}
+
+/* ========================== Table =========================== */
+.table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 10px;
+}
+.table th,.table td{
+  padding:10px 14px;
+  vertical-align:top;
+  background:#f9fcff;
+  border:1px solid #dbe4ed;
+}
+.table tr>*:first-child{border-top-left-radius:10px;border-bottom-left-radius:10px}
+.table tr>*:last-child{border-top-right-radius:10px;border-bottom-right-radius:10px}
+
+/* ========================== Code =========================== */
+pre{
+  margin:12px 0;
+  background:#f7fafc;
+  border:1px solid #dbe2e8;
+  border-radius:10px;
+  padding:12px;
+  overflow:auto;
+}
+code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,Monaco,monospace;
+  font-size:13px;
+}
+
+/* ========================== TOC =========================== */
+.toc{position:sticky;top:12px}
+.toc h3{margin-top:6px}
+.toc nav a{
+  display:block;
+  padding:8px 10px;
+  border-radius:10px;
+  color:var(--mut);
+  transition:.15s;
+}
+.toc nav a:hover{
+  background:linear-gradient(180deg,#f0f6fa,#e8f3f9);
+  color:var(--txt);
+  border-left:3px solid var(--acc);
+}
+
+/* ========================== Footer =========================== */
+footer{
+  margin:64px 0 24px;
+  color:var(--mut);
+  font-size:13px;
+  text-align:center;
+}

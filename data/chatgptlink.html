@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChatGPT / Copilot 連携のベストプラクティス</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>ChatGPT / Copilot 連携のベストプラクティス</h1>
+        <div class="tag">
+          質問の仕方、プロンプト雛形、セキュリティの心得、VS Codeでの活用例。
+        </div>
+        <div class="cta">
+          <a class="btn" href="../index.html">トップへ戻る</a>
+        </div>
+      </section>
+
+      <main class="content">
+        <section class="card" id="mindset">
+          <h2>1. 基本マインド</h2>
+          <ul>
+            <li>目的 → 制約 → 期待するアウトプット を最初に伝える。</li>
+            <li>
+              エラー解析は「再現手順」「環境情報」「試したこと」をセットで。
+            </li>
+            <li>秘密情報（鍵・トークン・個人情報）は貼らない。</li>
+          </ul>
+        </section>
+
+        <section class="card" id="templates">
+          <h2>2. プロンプト雛形</h2>
+          <h3>バグ原因の特定</h3>
+          <pre><code>【やりたいこと】○○したい
+【現在の挙動】××になってしまう
+【エラー全文】（スタックトレースを貼る）
+【再現手順】（コマンド・操作・データの要点）
+【環境】OS / Node / ブラウザ / ライブラリのバージョン
+【試したこと】A, B, C
+【制約】社内ルールや使えないパッケージなど</code></pre>
+
+          <h3>リファクタ（設計改善）</h3>
+          <pre><code>このコードを、可読性とテスト容易性重視でリファクタ。
+要件：副作用を分離、関数は単一責務、コメントは最小限で意図を伝える。
+出力：変更理由 → 変更後コード → 追加テスト例。</code></pre>
+
+          <h3>ドキュメント生成</h3>
+          <pre><code>このプロジェクトのREADMEを作成。
+読者：初学者
+含める項目：機能概要 / セットアップ / 使い方 / よくある質問 / ライセンス</code></pre>
+        </section>
+
+        <section class="card" id="copilot">
+          <h2>3. Copilot の活用</h2>
+          <ul>
+            <li>補完：関数の意図をコメントすると精度UP。</li>
+            <li>インライン修正：問題箇所を選択 → 修正案を提案。</li>
+            <li>
+              Copilot
+              Chat：テストケース生成、型付け、パフォーマンス改善の相談に有効。
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="security">
+          <h2>4. セキュリティの心得</h2>
+          <ul>
+            <li>.env など秘密情報は共有しない（例示はダミー値）。</li>
+            <li>社外データの貼り付けは許諾確認。機微情報はマスキング。</li>
+            <li>生成コードは必ずレビュー＆動作確認。</li>
+          </ul>
+        </section>
+
+        <section class="card" id="vscode">
+          <h2>5. VS Code でのちょい足しTips</h2>
+          <ul>
+            <li>
+              <strong>クイック実行サイクル</strong>：Live Server ×
+              コンソールログで仮説検証を短く。
+            </li>
+            <li>
+              <strong>スニペット</strong>：定型のプロンプト雛形を
+              <em>user snippets</em> に登録して即呼び出し。
+            </li>
+            <li>
+              <strong>フォーマッタ</strong>：Prettier を併用して読みやすさ維持。
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <div>© 2025 VS Code Quickstart</div>
+      </footer>
+    </div>
+    <script src="../script.js"></script>
+  </body>
+</html>

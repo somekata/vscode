@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VS Codeのダウンロード＆インストール詳細</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>ダウンロード＆インストール（詳細）</h1>
+        <div class="tag">
+          OS別の導入手順、日本語化、テーマ／アイコン、拡張機能の丁寧版。
+        </div>
+        <div class="cta">
+          <a
+            class="btn primary"
+            href="https://code.visualstudio.com/"
+            target="_blank"
+            rel="noopener"
+            >公式サイトへ</a
+          >
+          <a class="btn" href="../index.html">トップへ戻る</a>
+        </div>
+      </section>
+
+      <main class="content">
+        <section class="card" id="download">
+          <h2>1. ダウンロード</h2>
+          <div class="grid c3">
+            <div>
+              <h3>Windows</h3>
+              <ol>
+                <li>「User Installer（x64）」をダウンロード。</li>
+                <li>インストーラーを実行し、規約に同意。</li>
+                <li>「Path に追加」を有効化すると便利。</li>
+              </ol>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <ol>
+                <li>「macOS（Intel/Apple Silicon）」を選択。</li>
+                <li>
+                  ZIPを解凍し、<strong>Visual Studio Code.app</strong> を
+                  <strong>Applications</strong> へ。
+                </li>
+                <li>初回起動時に Gatekeeper の確認が出たら「開く」。</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Linux</h3>
+              <ul>
+                <li>
+                  Debian/Ubuntu: <span class="kbd">.deb</span> をインストール
+                </li>
+                <li>
+                  RHEL/Fedora: <span class="kbd">.rpm</span> をインストール
+                </li>
+                <li>他: リポジトリ登録 or <span class="kbd">.tar.gz</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="first-run">
+          <h2>2. 初回起動〜日本語化</h2>
+          <ol>
+            <li>VS Code を起動。</li>
+            <li>
+              左の<strong>拡張機能</strong>（四角形のアイコン）で
+              <strong>Japanese Language Pack for Visual Studio Code</strong>
+              を検索→インストール。
+            </li>
+            <li>再読み込み（Reload）して日本語化完了。</li>
+          </ol>
+        </section>
+
+        <section class="card" id="themes">
+          <h2>3. テーマ＆アイコン</h2>
+          <ul>
+            <li>
+              <strong>テーマ</strong>：設定 → テーマ →
+              カラーテーマで好みを選択（ライト推奨：<em>Light+</em>、ダーク派は
+              <em>Dark Modern</em>）。
+            </li>
+            <li>
+              <strong>アイコンテーマ</strong>：<em>Material Icon Theme</em>
+              を入れると種類が一目で分かる。
+            </li>
+          </ul>
+        </section>
+
+        <section class="card" id="extensions">
+          <h2>4. 拡張機能（丁寧版）</h2>
+          <div class="grid c3">
+            <div>
+              <h3>Live Server</h3>
+              <p class="mut">
+                ローカルHTTPで即プレビュー（<code>file://</code>では読めないJS/JSONもOK）。
+              </p>
+              <ol>
+                <li>拡張機能で「Live Server」を検索→インストール。</li>
+                <li>HTMLを開き、右下の「Go Live」をクリック。</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Prettier</h3>
+              <p class="mut">保存時の自動整形でコードをきれいに。</p>
+              <ol>
+                <li>「Prettier - Code formatter」をインストール。</li>
+                <li>
+                  設定（JSON）に
+                  <code>"editor.formatOnSave": true</code> を追加。
+                </li>
+              </ol>
+            </div>
+            <div>
+              <h3>必携ツール</h3>
+              <ul>
+                <li>ESLint（JS品質）</li>
+                <li>Path Intellisense（パス候補）</li>
+                <li>Auto Rename Tag（タグ同時編集）</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="first-html">
+          <h2>5. 最初のプロジェクト</h2>
+          <ol>
+            <li>空フォルダを作成して VS Code で開く。</li>
+            <li><code>index.html / style.css / script.js</code> を作成。</li>
+            <li>Live Server でプレビューして編集→即反映の流れを体感。</li>
+          </ol>
+          <pre><code>&lt;!-- index.html 最小例 --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;
+  &lt;title&gt;Hello VS Code&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello!&lt;/h1&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </section>
+      </main>
+
+      <footer>
+        <div>© 2025 VS Code Quickstart</div>
+      </footer>
+    </div>
+    <script src="../script.js"></script>
+  </body>
+</html>

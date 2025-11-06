@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>VS Codeの使い方 – 最短で“書いて動かす”まで</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>VS Codeの使い方</h1>
+        <div class="tag">
+          最短で“書いて動かす”まで。ツールバー／ショートカット／GitHub／AI連携の基本。
+        </div>
+        <div class="cta">
+          <a
+            class="btn primary"
+            href="https://code.visualstudio.com/"
+            target="_blank"
+            rel="noopener"
+            >VS Codeをダウンロード</a
+          >
+          <a class="btn" href="#extensions">拡張機能スターター</a>
+          <a class="btn" href="#shortcuts">ショートカット早見表</a>
+          <a class="btn" href="#snippets">Emmet＆スニペット</a>
+        </div>
+      </section>
+
+      <div class="grid main">
+        <aside class="card toc">
+          <h3>目次</h3>
+          <nav class="mut">
+            <a href="#toolbar">ツールバーと各エリア</a>
+            <a href="#install">ダウンロード＆インストール</a>
+            <a href="#extensions">拡張機能</a>
+            <a href="#github">GitHub連携</a>
+            <a href="#ai">ChatGPT / Copilot</a>
+            <a href="#shortcuts">ショートカット</a>
+            <a href="#snippets">Emmet / スニペット</a>
+            <a href="#keybindings">独自ショートカット</a>
+          </nav>
+        </aside>
+
+        <main class="content">
+          <!-- ツールバー -->
+          <section id="toolbar" class="card">
+            <h2>ツールバーと各エリア</h2>
+            <div class="grid c3">
+              <div>
+                <h3>① アクティビティバー</h3>
+                <p class="mut">
+                  左側の縦アイコン列。<strong>エクスプローラー</strong>、<strong>検索</strong>、<strong>ソース管理</strong>、<strong>実行とデバッグ</strong>、<strong>拡張機能</strong>など。
+                </p>
+              </div>
+              <div>
+                <h3>② サイドバー</h3>
+                <p class="mut">
+                  選んだ機能の詳細が表示（ファイル一覧、Gitの変更など）。
+                </p>
+              </div>
+              <div>
+                <h3>③ エディターグループ</h3>
+                <p class="mut">コードを書く領域。分割表示可。</p>
+              </div>
+              <div>
+                <h3>④ パネル</h3>
+                <p class="mut">
+                  ターミナル、出力、問題（エラー一覧）。<span class="kbd"
+                    >Ctrl/Cmd + `</span
+                  >
+                  で開閉。
+                </p>
+              </div>
+              <div>
+                <h3>⑤ ステータスバー</h3>
+                <p class="mut">
+                  ブランチ、エンコーディング、改行、言語モードなど。
+                </p>
+              </div>
+              <div>
+                <h3>⑥ コマンドパレット</h3>
+                <p class="mut">
+                  <span class="kbd">Ctrl/Cmd + Shift + P</span>
+                  で全コマンド検索。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- インストール -->
+          <section id="install" class="card">
+            <h2>
+              ダウンロード＆インストール（最短ルート）
+              <button
+                class="btn tiny detail"
+                data-detail="data/vscodeinstall.html"
+              >
+                詳細
+              </button>
+            </h2>
+            <ol>
+              <li>公式からOS別にDL → インストール。</li>
+              <li>
+                初回起動 → <strong>日本語化</strong>（Japanese Language Pack
+                を導入）。
+              </li>
+              <li>
+                <strong>テーマ</strong>と<strong>アイコンテーマ</strong>を設定。
+              </li>
+              <li><strong>拡張機能</strong>のスターターを入れる。</li>
+              <li>
+                `index.html / style.css / script.js` を作成し、<strong
+                  >Live Server</strong
+                >で起動。
+              </li>
+            </ol>
+          </section>
+
+          <!-- 拡張機能 -->
+          <section id="extensions" class="card">
+            <h2>
+              拡張機能（スターター・パック）
+              <button
+                class="btn tiny detail"
+                data-detail="data/vscodeinstall.html#extensions"
+              >
+                詳細
+              </button>
+            </h2>
+            <ul>
+              <li>
+                <strong>Live Server</strong>：ローカルHTTPで即プレビュー。
+              </li>
+              <li><strong>Prettier</strong>：保存時フォーマット。</li>
+              <li><strong>Japanese Language Pack</strong>：日本語化。</li>
+              <li><strong>Material Icon Theme</strong>：見やすいアイコン。</li>
+            </ul>
+          </section>
+
+          <!-- GitHub -->
+          <section id="github" class="card">
+            <h2>
+              GitHub連携（最短ワークフロー）
+              <button
+                class="btn tiny detail"
+                data-detail="data/githublink.html"
+              >
+                詳細
+              </button>
+            </h2>
+            <ol>
+              <li>
+                左の<strong>ソース管理</strong> → 「リポジトリを初期化」。
+              </li>
+              <li>変更をステージ → メッセージ → <strong>コミット</strong>。</li>
+              <li>
+                案内に従い <strong>公開/リモート作成</strong>（PAT/SSH）。
+              </li>
+              <li><strong>プッシュ</strong> → GitHubに反映。</li>
+            </ol>
+          </section>
+
+          <!-- AI -->
+          <section id="ai" class="card">
+            <h2>
+              ChatGPT / Copilot 連携
+              <button
+                class="btn tiny detail"
+                data-detail="data/chatgptlink.html"
+              >
+                詳細
+              </button>
+            </h2>
+            <ul>
+              <li><strong>Copilot</strong>：補完・インライン修正・Chat。</li>
+              <li>
+                <strong>ChatGPT</strong
+                >：エラー解析テンプレ（エラー全文/期待動作/試したこと/環境）。
+              </li>
+              <li class="mut">鍵や個人情報は貼らない。</li>
+            </ul>
+          </section>
+
+          <!-- ショートカット -->
+          <section id="shortcuts" class="card">
+            <h2>
+              ショートカット早見表
+              <button class="btn tiny detail" data-detail="data/shortcut.html">
+                詳細
+              </button>
+            </h2>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>操作</th>
+                  <th>Win/Linux</th>
+                  <th>macOS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>下に空行を挿入</td>
+                  <td><span class="kbd">Ctrl + Enter</span></td>
+                  <td><span class="kbd">Cmd + Enter</span></td>
+                </tr>
+                <tr>
+                  <td>上に空行を挿入</td>
+                  <td><span class="kbd">Ctrl + Shift + Enter</span></td>
+                  <td><span class="kbd">Cmd + Shift + Enter</span></td>
+                </tr>
+                <tr>
+                  <td>行移動</td>
+                  <td><span class="kbd">Alt + ↑/↓</span></td>
+                  <td><span class="kbd">Opt + ↑/↓</span></td>
+                </tr>
+                <tr>
+                  <td>行コピー</td>
+                  <td><span class="kbd">Alt + Shift + ↑/↓</span></td>
+                  <td><span class="kbd">Opt + Shift + ↑/↓</span></td>
+                </tr>
+                <tr>
+                  <td>行コピー（選択なし）</td>
+                  <td><span class="kbd">Ctrl + C</span></td>
+                  <td><span class="kbd">Cmd + C</span></td>
+                </tr>
+                <tr>
+                  <td>行切り取り（選択なし）</td>
+                  <td><span class="kbd">Ctrl + X</span></td>
+                  <td><span class="kbd">Cmd + X</span></td>
+                </tr>
+                <tr>
+                  <td>単語の左側を削除</td>
+                  <td><span class="kbd">Ctrl + Backspace</span></td>
+                  <td><span class="kbd">Opt + Backspace</span></td>
+                </tr>
+                <tr>
+                  <td>単語の右側を削除</td>
+                  <td><span class="kbd">Ctrl + Delete</span></td>
+                  <td><span class="kbd">Opt + Delete</span></td>
+                </tr>
+                <tr>
+                  <td>左側を全削除</td>
+                  <td><span class="kbd">Ctrl + Backspace*</span></td>
+                  <td><span class="kbd">Cmd + Backspace</span></td>
+                </tr>
+                <tr>
+                  <td>右側を全削除</td>
+                  <td>
+                    <span class="kbd">Ctrl + K</span> /
+                    <span class="kbd">Delete</span>
+                  </td>
+                  <td><span class="kbd">Cmd + Delete</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="mut">
+              *
+              環境で挙動が異なる場合は、独自ショートカットで上書き可（下参照）。
+            </p>
+          </section>
+
+          <!-- Emmet / スニペット -->
+          <section id="snippets" class="card">
+            <h2>Emmet / スニペット（DOCTYPE自動生成など）</h2>
+            <ul>
+              <li>
+                HTMLで <strong>!</strong> →
+                <strong>Tab</strong>：HTML5ボイラープレート（&lt;!DOCTYPE
+                html&gt;一式）。
+              </li>
+              <li>
+                <code>link:css</code> / <code>script:src</code> →
+                Tab：雛形を即展開。
+              </li>
+              <li>ユーザースニペットで独自テンプレを登録可。</li>
+            </ul>
+          </section>
+
+          <!-- 独自ショートカット -->
+          <section id="keybindings" class="card">
+            <h2>
+              独自ショートカット（keybindings.json）
+              <button
+                class="btn tiny detail"
+                data-detail="data/shortcut.html#custom"
+              >
+                詳細
+              </button>
+            </h2>
+            <pre><code>[
+  { "key": "ctrl+enter",       "command": "editor.action.insertLineAfter",  "when": "editorTextFocus" },
+  { "key": "ctrl+shift+enter", "command": "editor.action.insertLineBefore", "when": "editorTextFocus" },
+  { "key": "alt+up",           "command": "editor.action.moveLinesUpAction","when": "editorTextFocus" },
+  { "key": "alt+down",         "command": "editor.action.moveLinesDownAction","when": "editorTextFocus" },
+  { "key": "alt+shift+up",     "command": "editor.action.copyLinesUpAction","when": "editorTextFocus" },
+  { "key": "alt+shift+down",   "command": "editor.action.copyLinesDownAction","when": "editorTextFocus" }
+]</code></pre>
+          </section>
+        </main>
+      </div>
+
+      <footer>
+        <div>© 2025 VS Code Quickstart Page. Theme: minimal dark.</div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GitHub連携の手順 & FAQ</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <h1>GitHub連携の手順 & FAQ</h1>
+        <div class="tag">
+          初期化 → コミット → 公開（リモート作成） → プッシュの最短ルート。
+        </div>
+        <div class="cta">
+          <a class="btn" href="../index.html">トップへ戻る</a>
+        </div>
+      </section>
+
+      <main class="content">
+        <section class="card" id="flow">
+          <h2>1. 最短フロー</h2>
+          <ol>
+            <li>左の<strong>ソース管理</strong> → 「リポジトリを初期化」。</li>
+            <li>
+              変更をステージ → メッセージを入力 → <strong>コミット</strong>。
+            </li>
+            <li>
+              右下の通知 or 上部のガイドから
+              <strong>リモートを公開</strong> を実行。
+            </li>
+            <li><strong>プッシュ</strong> → GitHub上に反映。</li>
+          </ol>
+        </section>
+
+        <section class="card" id="auth">
+          <h2>2. 認証と接続方式</h2>
+          <ul>
+            <li>
+              <strong>HTTPS + PAT</strong
+              >（パーソナルアクセストークン）：扱いやすい。2FA必須の環境でも対応。
+            </li>
+            <li>
+              <strong>SSH</strong
+              >：鍵認証で毎回のパスワード不要。複数マシン運用に向く。
+            </li>
+          </ul>
+          <p class="mut">
+            教育現場などでは PAT 推奨。機密コードは
+            <code>private</code> リポジトリで。
+          </p>
+        </section>
+
+        <section class="card" id="ignore">
+          <h2>3. .gitignore の基本</h2>
+          <ul>
+            <li>node_modules/、.env、dist/ など生成物・秘密情報は除外。</li>
+            <li>最初に用意しておくと事故が減ります。</li>
+          </ul>
+          <pre><code># 例：Web/Node
+node_modules/
+dist/
+.env
+.DS_Store
+*.local
+</code></pre>
+        </section>
+
+        <section class="card" id="faq">
+          <h2>4. よくある質問（FAQ）</h2>
+          <h3>Q. プッシュ時に認証エラーになる</h3>
+          <p>
+            A. HTTPSなら PAT を作成して利用。SSHなら公開鍵を GitHub に登録。
+          </p>
+
+          <h3>Q. GitHub Pages に公開したい</h3>
+          <p>
+            A. リポジトリ設定 → <strong>Pages</strong> → Branch を
+            <code>main</code> / <code>docs</code> などに指定。<code
+              >index.html</code
+            >
+            を置けば公開。
+          </p>
+
+          <h3>Q. 大きなファイルが push できない</h3>
+          <p>
+            A. LFS（Large File
+            Storage）の対象か確認。基本は大容量バイナリを避け、ビルド成果物は含めない。
+          </p>
+        </section>
+
+        <section class="card" id="tips">
+          <h2>5. 図解（スクショ差し込み位置）</h2>
+          <p class="mut">
+            ※ このカードに、初期化 → コミット → 公開 →
+            プッシュのスクリーンショットを順に貼っていくと分かりやすいです。
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <div>© 2025 VS Code Quickstart</div>
+      </footer>
+    </div>
+    <script src="../script.js"></script>
+  </body>
+</html>
